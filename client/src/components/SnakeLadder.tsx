@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sun, Wind, Zap, Droplets, TreePine, Recycle, Flame, Car, Factory, Zap as Battery, Mountain, Fuel, X } from 'lucide-react';
+import { Sun, Wind, Zap, Droplets, TreePine, Recycle, Flame, Zap as Battery, Mountain, Fuel, X } from 'lucide-react';
 import { usePoints } from '../context/PointsContext';
 
 interface Resource {

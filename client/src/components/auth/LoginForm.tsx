@@ -1,51 +1,78 @@
 import React, { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { Button } from '../ui/Button';
 
 export function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSubmitting(true);
     try {
       await login(email, password);
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Failed to login');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to sign in');
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {error && <div className="p-2 text-sm text-red-600 bg-red-50 rounded">{error}</div>}
+      {error && (
+        <div
+          role="alert"
+          className="p-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl"
+        >
+          {error}
+        </div>
+      )}
       <div>
-        <label className="block text-sm font-medium text-gray-700">Email</label>
+        <label htmlFor="login-email" className="block text-sm font-medium text-eco-ink mb-1.5">
+          Email address
+        </label>
         <input
+          id="login-email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+          placeholder="you@example.com"
+          className="block w-full rounded-xl border border-eco-border bg-eco-canvas/40 px-3.5 py-2.5 text-sm text-eco-ink placeholder:text-eco-ink-muted/60 focus:border-eco-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-eco-forest/20 transition-colors"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700">Password</label>
+        <label htmlFor="login-password" className="block text-sm font-medium text-eco-ink mb-1.5">
+          Password
+        </label>
         <input
+          id="login-password"
           type="password"
           required
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+          placeholder="••••••••"
+          className="block w-full rounded-xl border border-eco-border bg-eco-canvas/40 px-3.5 py-2.5 text-sm text-eco-ink placeholder:text-eco-ink-muted/60 focus:border-eco-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-eco-forest/20 transition-colors"
         />
       </div>
-      <button
-        type="submit"
-        className="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none"
-      >
-        Sign In
-      </button>
+      <Button type="submit" disabled={submitting} className="w-full" size="md">
+        {submitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Signing in...
+          </>
+        ) : (
+          'Sign In'
+        )}
+      </Button>
     </form>
   );
 }

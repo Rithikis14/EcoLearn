@@ -1,57 +1,76 @@
-import React from 'react';
 import { Leaf, Mail, Phone, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
-      {/* Changed py-3 to py-12 for more vertical padding */}
+    <footer className="bg-eco-ink text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-start">
-          {/* Logo and About */}
-          {/* Increased margin-bottom on mobile (mb-8) */}
-          <div className="mb-8 md:mb-0">
-            <div className="flex items-center space-x-2 mb-2">
-              <Leaf className="h-6 w-6 text-green-400" />
-              {/* Increased font size from text-base to text-xl */}
-              <span className="text-xl font-bold">EcoLearn</span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-8 h-8 rounded-lg bg-eco-forest flex items-center justify-center">
+                <Leaf className="h-4 w-4 text-white" />
+              </div>
+              <span className="font-display text-lg font-bold tracking-tight">EcoLearn</span>
             </div>
-            {/* Increased font size from text-xs to text-sm */}
-            <p className="text-gray-300 text-sm max-w-sm">
-              Empowering individuals and institutions with environmental education 
-              to create a sustainable future for our planet.
+            <p className="text-sm text-white/70 max-w-sm leading-relaxed">
+              Empowering learners and institutions with interactive environmental education
+              to build measurable, sustainable habits.
             </p>
           </div>
 
-          {/* Contact Info (Right side) */}
-          {/* Increased font size from text-xs to text-sm */}
-          <div className="text-sm">
-            {/* Increased font size and margin-bottom */}
-            <h3 className="font-semibold text-base mb-3">Contact Info</h3>
-            {/* Increased spacing between list items (space-y-2) */}
-            <ul className="space-y-2">
-              <li className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-green-400" />
-                <span className="text-gray-300">info@ecolearn.edu</span>
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-white/90 mb-3">
+              Explore
+            </h3>
+            <ul className="space-y-2 text-sm text-white/70">
+              <li>
+                <Link to="/courses" className="hover:text-white transition-colors">
+                  Courses
+                </Link>
               </li>
-              <li className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-green-400" />
-                <span className="text-gray-300">+91 75500-12345</span>
+              <li>
+                <Link to="/challenges" className="hover:text-white transition-colors">
+                  Daily Challenges
+                </Link>
               </li>
-              <li className="flex items-center space-x-2">
-                <MapPin className="h-4 w-4 text-green-400" />
-                <span className="text-gray-300">VIT, Kelambakkam, Chennai-100</span>
+              <li>
+                <Link to="/games" className="hover:text-white transition-colors">
+                  Interactive Games
+                </Link>
+              </li>
+              <li>
+                <Link to="/redeem" className="hover:text-white transition-colors">
+                  Rewards Store
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-white/90 mb-3">
+              Contact
+            </h3>
+            <ul className="space-y-2.5 text-sm text-white/70">
+              <li className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>info@ecolearn.edu</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>+91 75500-12345</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>VIT, Kelambakkam, Chennai-100</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        {/* Increased top margin and padding (mt-8 pt-4) */}
-        <div className="border-t border-gray-700 mt-8 pt-4 text-center">
-          {/* Increased font size from text-xs to text-sm */}
-          <p className="text-gray-400 text-sm">
-            © 2025 EcoLearn. All rights reserved. | Privacy Policy | Terms of Service
-          </p>
+        <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/55">
+          <p>© {new Date().getFullYear()} EcoLearn. All rights reserved.</p>
+          <p>Built for sustainable environmental literacy.</p>
         </div>
       </div>
     </footer>

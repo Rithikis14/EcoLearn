@@ -1,13 +1,15 @@
 export interface User {
   id: string;
+  name: string;
   email: string;
-  full_name: string;
-  avatar_url?: string;
-  user_type: 'individual' | 'school';
-  institution_name?: string;
-  institution_type?: string;
-  points: number;
-  created_at: string;
+  avatar?: string;
+  points?: number;
+  createdAt?: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
 }
 
 export interface Course {
@@ -43,6 +45,16 @@ export interface Challenge {
   description: string;
   points: number;
   date: string;
+}
+
+export interface Reward {
+  id: string;
+  title: string;
+  description: string;
+  cost: number;
+  category: string;
+  imageUrl: string;
+  featured?: boolean;
 }
 
 export interface UserProgress {

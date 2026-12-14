@@ -1,84 +1,99 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { Navbar } from "../components/Navbar";
-import { Footer } from "../components/Footer";
-import { Gamepad2, Puzzle, Leaf } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { Gamepad2, Puzzle, Leaf, ArrowRight, Sparkles } from 'lucide-react';
+import { Layout } from '../components/ui/Layout';
+import { Card } from '../components/ui/Card';
+import { Badge } from '../components/ui/Badge';
+import { StaggerContainer, StaggerItem } from '../components/ui/PageTransition';
 
 const games = [
-	{
-		title: "Snake & Ladder",
-		description: "Classify resources as renewable or non-renewable and race to the finish!",
-		icon: <Gamepad2 className="h-12 w-12 text-green-600" />,
-		path: "/games/snake-ladder",
-	},
-	{
-		title: "Waste Sorting Game",
-		description: "Sort waste items into the correct bins and learn about recycling.",
-		icon: <Puzzle className="h-12 w-12 text-blue-600" />,
-		path: "/games/waste-sorting",
-	},
-	{
-		title: "Carbon Footprint Game",
-		description: "Test your knowledge and reduce your carbon footprint!",
-		icon: <Leaf className="h-12 w-12 text-lime-600" />,
-		path: "/games/carbon-game",
-	},
+  {
+    title: 'Snake & Ladder: Energy Edition',
+    description:
+      'Classify resources as renewable or non-renewable to climb ladders and race to the finish.',
+    icon: Gamepad2,
+    tone: 'emerald' as const,
+    iconStyle: 'bg-eco-forest-soft text-eco-forest',
+    tag: 'Strategy',
+    path: '/games/snake-ladder',
+  },
+  {
+    title: 'Waste Sorting Challenge',
+    description:
+      'Sort everyday waste items into organic, recyclable, and hazardous bins against the clock.',
+    icon: Puzzle,
+    tone: 'teal' as const,
+    iconStyle: 'bg-eco-teal-soft text-eco-teal',
+    tag: 'Reflex & Recall',
+    path: '/games/waste-sorting',
+  },
+  {
+    title: 'Carbon Footprint Simulator',
+    description:
+      'Make daily lifestyle decisions and see how your choices shape your annual carbon footprint.',
+    icon: Leaf,
+    tone: 'amber' as const,
+    iconStyle: 'bg-eco-amber-soft text-eco-amber',
+    tag: 'Simulation',
+    path: '/games/carbon-game',
+  },
 ];
 
 export function GamesPage() {
-	return (
-		<div className="min-h-screen bg-gray-50 flex flex-col">
-			<Navbar />
+  return (
+    <Layout>
+      <section className="bg-eco-ink text-white py-14 sm:py-16 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Badge tone="emerald" className="mb-4 bg-white/10 text-emerald-200 border-white/15">
+            <Sparkles className="h-3.5 w-3.5" />
+            Interactive Arcade
+          </Badge>
+          <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">
+            Play. Learn. Earn Eco-Points.
+          </h1>
+          <p className="text-base sm:text-lg text-white/75 max-w-2xl">
+            Reinforce sustainability concepts through fast-paced mini-games and simulations.
+          </p>
+        </div>
+      </section>
 
-			{/* Hero Section */}
-			<section className="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-16">
-				<div className="max-w-7xl mx-auto px-4 text-center">
-					<h1 className="text-4xl md:text-5xl font-bold mb-6">
-						Play. Learn. Have Fun!
-					</h1>
-					<p className="text-lg md:text-xl max-w-3xl mx-auto">
-						Explore our interactive games designed to teach sustainability, 
-						sharpen your skills, and keep you engaged.
-					</p>
-				</div>
-			</section>
+      <section className="py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {games.map((game) => {
+              const Icon = game.icon;
+              return (
+                <StaggerItem key={game.path}>
+                  <Card hoverable className="p-6 h-full flex flex-col">
+                    <div className="flex items-center justify-between mb-5">
+                      <div
+                        className={`w-12 h-12 rounded-xl flex items-center justify-center ${game.iconStyle}`}
+                      >
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <Badge tone={game.tone}>{game.tag}</Badge>
+                    </div>
 
-			{/* Games Section */}
-			<section className="py-16 bg-gray-50 flex-grow">
-				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="text-center mb-12">
-						<h2 className="text-3xl font-bold text-gray-900 mb-4">
-							Featured Games
-						</h2>
-						<p className="text-lg text-gray-600 max-w-2xl mx-auto">
-							Choose a game to get started and enjoy learning through play.
-						</p>
-					</div>
+                    <h2 className="font-display text-xl font-bold text-eco-ink mb-2">
+                      {game.title}
+                    </h2>
+                    <p className="text-sm text-eco-ink-muted leading-relaxed mb-6 flex-1">
+                      {game.description}
+                    </p>
 
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-						{games.map((game, index) => (
-							<div
-								key={index}
-								className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 text-center flex flex-col"
-							>
-								<div className="mb-4 flex justify-center">{game.icon}</div>
-								<h3 className="text-xl font-bold text-gray-900 mb-2">
-									{game.title}
-								</h3>
-								<p className="text-gray-600 mb-6 flex-grow">{game.description}</p>
-								<Link
-									to={game.path}
-									className="block w-full text-center bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors"
-								>
-									Get Started
-								</Link>
-							</div>
-						))}
-					</div>
-				</div>
-			</section>
-
-			<Footer />
-		</div>
-	);
+                    <Link
+                      to={game.path}
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-eco-forest hover:bg-eco-forest-dark text-white font-semibold text-sm transition-colors"
+                    >
+                      Play Now
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Card>
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
+        </div>
+      </section>
+    </Layout>
+  );
 }

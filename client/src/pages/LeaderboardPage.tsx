@@ -1,107 +1,128 @@
-import React, { useState, useEffect } from "react";
-import { Navbar } from "../components/Navbar";
+import { useState, useEffect } from 'react';
+import { Trophy, Medal } from 'lucide-react';
+import { Layout } from '../components/ui/Layout';
+import { Card } from '../components/ui/Card';
+import { Badge } from '../components/ui/Badge';
+import { useAuth } from '../context/AuthContext';
+import { usePoints } from '../context/PointsContext';
 
-type User = {
-  id: number;
+interface LeaderboardUser {
+  id: number | string;
   username: string;
   points: number;
-};
+}
+
+const initialUsers: LeaderboardUser[] = [
+  { id: 1, username: 'Alice', points: 250 },
+  { id: 2, username: 'Bob', points: 180 },
+  { id: 3, username: 'Charlie', points: 300 },
+  { id: 4, username: 'David', points: 120 },
+  { id: 5, username: 'Eva', points: 200 },
+];
 
 export function Leaderboard() {
-  // Initial users (could come from backend / context)
-  const [users, setUsers] = useState<User[]>([
-    { id: 1, username: "Alice", points: 250 },
-    { id: 2, username: "Bob", points: 180 },
-    { id: 3, username: "Charlie", points: 300 },
-    { id: 4, username: "David", points: 120 },
-    { id: 5, username: "Eva", points: 200 },
-  ]);
+  const { user } = useAuth();
+  const { totalPoints } = usePoints();
+  const [users, setUsers] = useState<LeaderboardUser[]>(initialUsers);
 
-  // Always sort users by points (descending)
-  const sortedUsers = [...users].sort((a, b) => b.points - a.points);
-
-  // Example: Add new user (simulates "new login")
-  const addUser = () => {
-    const newUser: User = {
-      id: users.length + 1,
-      username: `User${users.length + 1}`,
-      points: Math.floor(Math.random() * 400), // random points
-    };
-    setUsers((prev) => [...prev, newUser]); // add at bottom → sorting fixes rank
-  };
-
-  // Example: Update points of random user
-  const updatePoints = () => {
-    setUsers((prev) =>
-      prev.map((user) =>
-        Math.random() > 0.7
-          ? { ...user, points: user.points + Math.floor(Math.random() * 50) }
-          : user
-      )
-    );
-  };
-
-  // Auto update points every 10s (simulating live leaderboard)
   useEffect(() => {
-    const interval = setInterval(updatePoints, 10000);
+    const interval = setInterval(() => {
+      setUsers((prev) =>
+        prev.map((entry) =>
+          Math.random() > 0.7
+            ? { ...entry, points: entry.points + Math.floor(Math.random() * 25) }
+            : entry
+        )
+      );
+    }, 10000);
     return () => clearInterval(interval);
   }, []);
 
+  const combinedUsers = user
+    ? [
+        ...users,
+        { id: 'current-user', username: `${user.name} (You)`, points: totalPoints },
+      ]
+    : users;
+
+  const sortedUsers = [...combinedUsers].sort((a, b) => b.points - a.points);
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
-
-      <div className="max-w-4xl mx-auto px-4 py-10">
-        <h1 className="text-3xl font-bold text-gray-900 mb-6 text-center">
-          🏆 Leaderboard
-        </h1>
-
-        <div className="overflow-hidden bg-white shadow rounded-lg">
-          <table className="min-w-full table-auto">
-            <thead className="bg-green-100">
-              <tr>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">
-                  Rank
-                </th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">
-                  Username
-                </th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">
-                  Points
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {sortedUsers.map((user, index) => (
-                <tr
-                  key={user.id}
-                  className={`${
-                    index === 0
-                      ? "bg-yellow-100"
-                      : index === 1
-                      ? "bg-gray-100"
-                      : index === 2
-                      ? "bg-orange-100"
-                      : "bg-white"
-                  }`}
-                >
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                    #{index + 1}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                    {user.username}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                    {user.points}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <Layout className="py-10 sm:py-14">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <Badge tone="amber" className="mb-3">
+            <Trophy className="h-3.5 w-3.5" />
+            Community Standings
+          </Badge>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-eco-ink">
+            EcoLearn Leaderboard
+          </h1>
+          <p className="mt-2 text-eco-ink-muted">
+            Top learners ranked by sustainability points earned across courses and games.
+          </p>
         </div>
 
-
+        <Card className="overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-eco-border">
+              <thead className="bg-eco-muted/70">
+                <tr>
+                  <th className="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-eco-ink-muted">
+                    Rank
+                  </th>
+                  <th className="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-eco-ink-muted">
+                    Learner
+                  </th>
+                  <th className="px-6 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-eco-ink-muted">
+                    Points
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-eco-border bg-eco-surface">
+                {sortedUsers.map((entry, index) => {
+                  const isCurrent = entry.id === 'current-user';
+                  return (
+                    <tr
+                      key={entry.id}
+                      className={`transition-colors ${
+                        isCurrent
+                          ? 'bg-eco-forest-soft/50'
+                          : index === 0
+                          ? 'bg-amber-50/60'
+                          : 'hover:bg-eco-canvas/60'
+                      }`}
+                    >
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-eco-ink">
+                        <span className="inline-flex items-center gap-1.5">
+                          {index < 3 && (
+                            <Medal
+                              className={`h-4 w-4 ${
+                                index === 0
+                                  ? 'text-amber-500'
+                                  : index === 1
+                                  ? 'text-slate-400'
+                                  : 'text-amber-700'
+                              }`}
+                            />
+                          )}
+                          #{index + 1}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-eco-ink">
+                        {entry.username}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-right text-eco-forest-dark tabular-nums">
+                        {entry.points.toLocaleString()} pts
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Card>
       </div>
-    </div>
+    </Layout>
   );
 }

@@ -22,7 +22,7 @@ const WASTE_ITEMS = [
   { name: 'Light Bulb', category: 'general', emoji: '💡' },
   { name: 'Battery', category: 'general', emoji: '🔋' },
   { name: 'Cigarette', category: 'general', emoji: '🚬' }
-];
+] as const;
 
 const INITIAL_TIME = 180; // 3 minutes
 const ITEMS_PER_LEVEL = 8;

@@ -1,18 +1,11 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
-
-const API_URL = 'https://ecolearn-sfhm.onrender.com/api/auth';
-
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-}
+import React, { createContext, useContext, useState } from 'react';
+import { authApi } from '../services/api/authApi';
+import type { User } from '../types';
 
 interface AuthContextType {
   user: User | null;
   token: string | null;
+  loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   googleAuth: (credential: string) => Promise<void>;
@@ -21,12 +14,20 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function readStoredUser(): User | null {
+  try {
+    const saved = localStorage.getItem('user');
+    return saved ? (JSON.parse(saved) as User) : null;
+  } catch {
+    localStorage.removeItem('user');
+    return null;
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(() => {
-    const savedUser = localStorage.getItem('user');
-    return savedUser ? JSON.parse(savedUser) : null;
-  });
+  const [user, setUser] = useState<User | null>(readStoredUser);
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'));
+  const [loading] = useState(false);
 
   const handleAuthSuccess = (userData: User, authToken: string) => {
     setUser(userData);
@@ -36,18 +37,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const login = async (email: string, password: string) => {
-    const res = await axios.post(`${API_URL}/login`, { email, password });
-    handleAuthSuccess(res.data.user, res.data.token);
+    const data = await authApi.login(email, password);
+    handleAuthSuccess(data.user, data.token);
   };
 
   const register = async (name: string, email: string, password: string) => {
-    const res = await axios.post(`${API_URL}/register`, { name, email, password });
-    handleAuthSuccess(res.data.user, res.data.token);
+    const data = await authApi.register(name, email, password);
+    handleAuthSuccess(data.user, data.token);
   };
 
   const googleAuth = async (credential: string) => {
-    const res = await axios.post(`${API_URL}/google`, { credential });
-    handleAuthSuccess(res.data.user, res.data.token);
+    const data = await authApi.googleAuth(credential);
+    handleAuthSuccess(data.user, data.token);
   };
 
   const logout = () => {
@@ -58,7 +59,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, register, googleAuth, logout }}>
+    <AuthContext.Provider
+      value={{ user, token, loading, login, register, googleAuth, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );
